@@ -16,27 +16,51 @@
   />
 </p>
 
+
 <script>
-const defaultImage =
+const DEFAULT_IMAGE =
   "https://monkeeeeee.neocities.org/Untitled111111.png";
 
-const params = new URLSearchParams(location.search);
-const image = params.get("image");
+const monitor = document.getElementById("monitor");
 
-if (image) {
+let lastImage = "";
+let resetTimer = null;
+
+function checkImage() {
+  const params = new URLSearchParams(window.location.search);
+  const image = params.get("image");
+
+  if (!image || image === lastImage) return;
+
   try {
     const url = new URL(image);
 
-    if (url.protocol === "https:") {
-      const monitor = document.getElementById("monitor");
+    if (url.protocol !== "https:") return;
+
+    const test = new Image();
+
+    test.onload = () => {
+      lastImage = image;
       monitor.src = url.href;
 
-      setTimeout(() => {
-        monitor.src = defaultImage;
+      clearTimeout(resetTimer);
+
+      resetTimer = setTimeout(() => {
+        monitor.src = DEFAULT_IMAGE;
+        lastImage = "";
       }, 10000);
-    }
+    };
+
+    test.onerror = () => {
+      console.error("Image failed to load");
+    };
+
+    test.src = url.href;
   } catch (e) {
-    console.error("Invalid image URL");
+    console.error("Invalid image URL", e);
   }
 }
+
+checkImage();
+setInterval(checkImage, 1000);
 </script>
