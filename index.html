@@ -1,4 +1,42 @@
-<h1 style="text-align: left;"><strong>&nbsp; <span style="color: #cc99ff;">CIA</span> RAT (IOS)</strong></h1>
+
+<h1 style="text-align: left;">
+  <strong><span style="color: #cc99ff;">CIA</span> (IOS)</strong>
+</h1>
 <hr />
 <h2>MONITORING</h2>
-<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<img src="https://monkeeeeee.neocities.org/Untitled111111.png" alt="" width="615" height="398" /></p>
+
+<p style="text-align:center;">
+  <img
+    id="monitor"
+    src="https://monkeeeeee.neocities.org/Untitled111111.png"
+    alt="Monitoring"
+    width="615"
+    height="398"
+    style="max-width:100%;object-fit:contain;"
+  />
+</p>
+
+<script>
+const defaultImage =
+  "https://monkeeeeee.neocities.org/Untitled111111.png";
+
+const params = new URLSearchParams(location.search);
+const image = params.get("image");
+
+if (image) {
+  try {
+    const url = new URL(image);
+
+    if (url.protocol === "https:") {
+      const monitor = document.getElementById("monitor");
+      monitor.src = url.href;
+
+      setTimeout(() => {
+        monitor.src = defaultImage;
+      }, 10000);
+    }
+  } catch (e) {
+    console.error("Invalid image URL");
+  }
+}
+</script>
